@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<main id="board" tabindex="-1" aria-busy="true"></main>
+<section class="shell method" id="method">
+<h2>How this radar works</h2>
+<p><b>What counts as pre-token.</b> A protocol counts as pre-token only when its DefiLlama record carries no token at all — no CoinGecko id, no symbol, no market cap — and it is not a wrapped, staked or bridged product: its category is not Bridge, Canonical Bridge, Liquid Staking, Liquid Restaking, Restaked BTC or CEX; its name does not end in a version marker (a space followed by V2, v2, 2.0 or similar); its name carries no whole word wrapped, staked or staking; and its name does not begin with an exchange name (Binance, Coinbase, Bybit, Kraken, Bitget, OKX, Bitfinex, Gemini). “Records no token” is the claim — a record is not proof, and a protocol on the board may still have a token its record does not carry.</p>
+<p><b>Implied value.</b> Every row is scored by one function of the snapshot’s own figures, and no protocol name is ever special-cased: implied = round(TVL × peer × size × growth × maturity × chains). <i>peer</i> is the category’s peer multiple: the median market-cap-per-TVL of the live-token protocols in the same category, each peer’s ratio capped at 2.00 before the median, then shrunk toward the global median 0.2293 with prior weight 4, then clamped to [0.02, 2.00]; a category with no live peer takes 0.2293. A peer must record a positive market cap — a $0 cap is no traded value. <i>size</i> = (100,000,000 / max(TVL, 100,000,000)) ^ 0.15, capped to [0.35, 1.15], so smaller protocols get a modest uplift. <i>growth</i> = 1 + clamp(7-day TVL change, −60, 120) / 100 × 0.5; an unreported change counts as 0. <i>maturity</i> = 0.6 + min(age in days, 1095) / 1095 × 0.4, where age is the days since DefiLlama began tracking the protocol and an unlisted age uses 365 days. <i>chains</i> = 1 + 0.03 × min(chains − 1, 5), at most +15%. The page recomputes every row’s implied value from these figures and checks it against the board; a mismatch is shown, never hidden.</p>
+<p><b>Coverage.</b> The board ranks all 198 pre-token protocols in the snapshot: the 40 watchlist protocols at or above the $50M floor, the pre-token protocols at or above the floor the watchlist does not name, and every pre-token protocol below the floor. The watchlist is the floor, never the ceiling. The 24 largest live-token protocols sit on their own tab at their market values, never ranked — they are the market the peer multiples are priced from.</p>
+<p><b>Farm plans.</b> Each row carries 7 steps, each stating its cost and its time: (1) a fresh wallet; (2) the main position, $50–$250 of capital scaled by TVL; (3) a second feature of the same protocol; (4) one qualifying action a week; (5) a hold of 30–60 days scaled by age; (6) claim only from the protocol’s own published link; (7) keep a farm log. The steps are templates derived from the protocol’s own record — category, chains, TVL, age — not live checks: they do not verify that a protocol runs a points program, and they never promise a token. Never pay to claim, and never trust a link that is not the protocol’s own.</p>
+<p><b>Limits.</b> Thin peer bases move prices: a category with one live peer leans almost entirely on the prior, so its multiple is a guess with a number on it. Implied value is this entry’s own claim, not a price and not a prediction that a token is issued, or when. Snapshot: DefiLlama protocols at or above $5M TVL, as of the date shown above.</p>
+</section>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
