@@ -1,5 +1,9 @@
 # Token Radar — model radar-2
 
+[![token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/blacksheep81/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/blacksheep81/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 A token launch radar: it reads a sealed DefiLlama snapshot, ranks every
 protocol that records no token by an implied value, and shows a reader how
 to farm each one. Built for the make.fun bounty "Build the best token
